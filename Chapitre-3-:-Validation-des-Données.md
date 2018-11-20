@@ -2,7 +2,7 @@
 
 ## Avec les annotations 
 
-* `@Assert\Length( min="3", max="10")
+* `@Assert\Length( min="3", max="10")`
 * 
 
 ### Un champ unique 
