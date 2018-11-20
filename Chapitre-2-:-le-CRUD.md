@@ -1,5 +1,7 @@
 ## 1. Créer un CRUD - (create, reade, update, delete)
 
+### 0) Créer une page d'administration
+
 On créer une page `/admin` qui va gérer tout le Crud 
 ```php 
 /**
@@ -13,8 +15,28 @@ public function index()
 ```
 
 ### 1) Créer un Bien
+- formulaire pour à la fois *créer* et *éditer* 
+- on crée un form : `php bin/console make:form`
 
-### 2) Supprimer un Bien
+```php 
+/**
+* @Route("/edit/{id}", name="admin.property.edit")
+*/
+public function edit()
+{
+   return $this->return("admin/property/edit.html.twig",compact('properties'));
+}
+
+### 3) Update un Bien
+
+### 4) Supprimer un Bien
+
+## Améliorer le form : 
+### Traduction des labels
+### Ajouter des `value` 
+
+
+
 
 ### NB : erreur sur le form de connexion 
 
