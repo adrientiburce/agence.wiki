@@ -22,18 +22,22 @@ public function index()
 /**
 * @Route("/edit/{id}", name="admin.property.edit")
 */
-public function edit()
+public function edit(Porperty $property)
 {
+   if($propery->getId != 0){
+    $property = new Propery; 
+   }
    return $this->return("admin/property/edit.html.twig",compact('properties'));
 }
-
+```
 ### 3) Update un Bien
 
 ### 4) Supprimer un Bien
+___________________________________
 
 ## Améliorer le form : 
-### Traduction des labels
-### Ajouter des `value` 
+#### Traduction des labels
+#### Ajouter des `value` 
 
 
 
