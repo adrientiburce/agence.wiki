@@ -7,12 +7,12 @@ $em->persist($porperty);
 $em->flush();
 ```
 
-### Pour récupérer des champs :
+### Pour récupérer des entréer : _Repository_
 ```php
 private $repo
 public function construct(PropertyRepository $repo)
 {
-   $porperty = $this->repo = findAll();
+   $porperty = $this->repo = findAll(); 
 }
 
 public function index()
@@ -22,5 +22,13 @@ public function index()
 ```
 
 ## Utilisation du Repository (créer ses propres requêtes) 
-(+1)
+* QueryBuilder 
+```php
+public function findAllVisible()
+{
+   return $this->createQueryBuilder('p');
+            #andWhere(p.sold = false);
+                     ->getQuery();
+   $this->getResult();
+}
 
