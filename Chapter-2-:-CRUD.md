@@ -1,8 +1,11 @@
-## 1. Créer un CRUD
+## 1. Créer un CRUD - (create, reade, update, delete)
 
-### Suppimer un Bien 
+### 1) Créer un Bien
 
-### Créer un formulaire
+### 1) Supprimer un Bien
+
+### NB : erreur sur le form de connexion 
+
 1. Gestion des erreurs sur le form de *connexion*
 
 ```
@@ -15,4 +18,3 @@ logout:
         path: /logout
         target: /
 ```
-## 2. Gérer la validation 
