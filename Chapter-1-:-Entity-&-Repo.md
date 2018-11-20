@@ -3,21 +3,21 @@
 
 ```php
 $this->getDoctrine()->getManager();  #objet du ObjectManager
-$em->persist($porperty);
+$em->persist($property);
 $em->flush();
 ```
 
-### Pour récupérer des entréer : _Repository_
+### Pour récupérer des entrées : _Repository_
 ```php
 private $repo
-public function construct(PropertyRepository $repo)
+public function __construct(PropertyRepository $repo)
 {
-   $porperty = $this->repo = findAll(); 
+   $porperty = $this->repo = $repo; 
 }
 
 public function index()
 {
-   $this->repo = find(1);
+   $this->repo = findAll();
 }
 ```
 
@@ -27,8 +27,9 @@ public function index()
 public function findAllVisible()
 {
    return $this->createQueryBuilder('p');
-            #andWhere(p.sold = false);
-                     ->getQuery();
-   $this->getResult();
+            ->Where(p.sold = false);
+            ->getQuery();
+            ->getResult();
 }
+```
 
