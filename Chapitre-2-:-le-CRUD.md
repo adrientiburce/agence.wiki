@@ -1,8 +1,20 @@
 ## 1. Créer un CRUD - (create, reade, update, delete)
 
+On créer une page `/admin` qui va gérer tout le Crud 
+```php 
+/**
+* @Route("/admin", name="admin.property.index")
+*/
+public function index()
+{
+    $property = $this->repository->findAll();
+    return $this->render("admin/property/index.html.twig", compact('properties'));
+}
+```
+
 ### 1) Créer un Bien
 
-### 1) Supprimer un Bien
+### 2) Supprimer un Bien
 
 ### NB : erreur sur le form de connexion 
 
