@@ -20,14 +20,15 @@ public function index()
 
 ```php 
 /**
-* @Route("/edit/{id}", name="admin.property.edit")
+* @Route("/admin/{id}", name="admin.property.edit")
 */
 public function edit(Porperty $property)
 {
-   if($propery->getId != 0){
-    $property = new Propery; 
-   }
-   return $this->return("admin/property/edit.html.twig",compact('properties'));
+   $form = $this->createForm(PropertyType::class, $property);
+   return $this->return("admin/property/edit.html.twig",[
+   'property' => $property,
+   'form' => $form->createView(),
+   ]);
 }
 ```
 ### 3) Update un Bien
