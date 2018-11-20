@@ -40,7 +40,7 @@ public function findAllVisible()
 /**
 * @Route("/biens/{slug}-{id}", name="property.show")
 */
-public function biens(Porperty $property, $slug slug)
+public function biens(Porperty $property, string slug)
 {
   $property->$this->em;
   if($property->getSlug() !== $slug){
