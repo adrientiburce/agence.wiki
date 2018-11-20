@@ -2,7 +2,7 @@
 ### Pour ajouter des champs : _ObjectManager_
 
 ```php
-$this->getDoctrine()->getManager();  #objet du ObjectManager
+$this->getDoctrine()->getManager();  #objet du 'ObjectManager'
 $em->persist($property);
 $em->flush();
 ```
@@ -27,9 +27,26 @@ public function index()
 public function findAllVisible()
 {
    return $this->createQueryBuilder('p');
-            ->Where(p.sold = false);
+            ->where('p.sold = false');
             ->getQuery();
             ->getResult();
 }
 ```
 
+## Bonus : Création d'un Slug - redirection
+
+* On utilise _slugify_ dans la bibli *packagist*
+```php
+/**
+* @Route("/biens/{slug}-{id}", name="property.show")
+*/
+public function biens(Porperty $property, $slug slug)
+{
+  $property->$this->em;
+  if($property->getSlug() !== $slug){
+    redirectToRoute("property.show", [
+     'id' = propery.getId(),
+     'slug' = property.getSlug()
+    ]);
+}
+```
